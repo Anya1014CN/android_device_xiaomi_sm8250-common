@@ -401,6 +401,7 @@ PRODUCT_COPY_FILES += \
 
 # Wi-Fi Display
 PRODUCT_PACKAGES += \
+    libwfd_gui_shim \
     libwfdaac_vendor
 
 # Inherit the proprietary files

@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: Apache-2.0
+
+cc_library_shared {
+    name: "libwfd_gui_shim",
+    system_ext_specific: true,
+    compile_multilib: "64",
+    srcs: ["wfd_gui_shim.cpp"],
+    shared_libs: [
+        "libbinder",
+        "libgui",
+        "libui",
+        "libutils",
+    ],
+}
