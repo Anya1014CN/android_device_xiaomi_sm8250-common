@@ -18,10 +18,10 @@ from extract_utils.fixups_lib import (
 )
 
 blob_fixups: blob_fixups_user_type = {
-    'system/framework/WfdCommon.jar': blob_fixup()
-        .apktool_patch('blob-patches/WfdCommon.patch'),
-    'system_ext/lib64/libwfdservice.so': blob_fixup()
-        .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V6-cpp.so'),
+    'system/etc/permissions/privapp-permissions-qti.xml': blob_fixup()
+        .regex_replace(r'(?s)\n    <privapp-permissions package="com\.qualcomm\.wfd\.service">.*?</privapp-permissions>\n', ''),
+    'system/etc/sysconfig/qti_whitelist.xml': blob_fixup()
+        .regex_replace(r'    <hidden-api-whitelisted-app package="com\.qualcomm\.wfd\.(client|service)" />\n', ''),
     'vendor/etc/init/init.mi_thermald.rc': blob_fixup()
         .regex_replace('.*seclabel u:r:mi_thermald:s0\n', ''),
     'vendor/etc/seccomp_policy/atfwd@2.0.policy': blob_fixup()
@@ -39,19 +39,12 @@ def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'vendor' else None
 
 
-def lib_fixup_system_suffix(lib: str, partition: str, *args, **kwargs):
-    return f'{lib}_system' if partition in ['system', 'system_ext', 'product'] else None
-
-
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
     (
         'com.qualcomm.qti.dpm.api@1.0',
-        'libmmosal',
-        'vendor.qti.hardware.wifidisplaysession@1.0',
         'vendor.qti.imsrtpservice@3.0',
     ): lib_fixup_vendor_suffix,
-    'libaudiofoundation': lib_fixup_system_suffix,
 }
 
 namespace_imports = [
