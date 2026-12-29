@@ -2,13 +2,14 @@
   {
     "repository": "hardware_xiaomi",
     "target_path": "hardware/xiaomi",
+    "remote": "synk-devices",
     "branch": "cnb"
   },
   {
     "repository": "Anya1014CN/android_kernel_xiaomi_sm8250",
     "target_path": "kernel/xiaomi/sm8250",
     "remote": "github-non-los",
-    "branch": "lineage-24.0"
+    "branch": "cnb"
   },
   {
     "repository": "web1n/proprietary_vendor_xiaomi_sm8250-common",
