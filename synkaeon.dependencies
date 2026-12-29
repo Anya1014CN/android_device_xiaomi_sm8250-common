@@ -12,9 +12,9 @@
     "branch": "cnb"
   },
   {
-    "repository": "web1n/proprietary_vendor_xiaomi_sm8250-common",
+    "repository": "Anya1014CN/proprietary_vendor_xiaomi_sm8250-common",
     "target_path": "vendor/xiaomi/sm8250-common",
     "remote": "github-non-los",
-    "branch": "lineage-24.0"
+    "branch": "synk-cnb"
   }
 ]
