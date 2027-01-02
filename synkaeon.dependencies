@@ -9,7 +9,7 @@
     "repository": "Anya1014CN/android_kernel_xiaomi_sm8250",
     "target_path": "kernel/xiaomi/sm8250",
     "remote": "github-non-los",
-    "branch": "cnb"
+    "branch": "synk-cnb"
   },
   {
     "repository": "Anya1014CN/proprietary_vendor_xiaomi_sm8250-common",
